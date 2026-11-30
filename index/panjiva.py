@@ -139,8 +139,9 @@ def classify(desc, rules, hs=""):
     # A shipment declared under several headings (printing parts, auto parts...) isn't
     # rubber compound just because 4005 or 4006 is one of them.
     if cls == "unclassified" and not re.search(r"[;,/]", str(hs)):
-        h4 = re.sub(r"\D", "", str(hs))[:4]
-        cls = rules.get("hs_overrides", {}).get(h4, cls) if h4 else cls
+        digits = re.sub(r"\D", "", str(hs))
+        ov = rules.get("hs_overrides", {})
+        cls = ov.get(digits[:8]) or ov.get(digits[:4]) or cls
     form = next((f["form"] for f in rules["forms"] if any(_has(d, k) for k in f["keywords"])), None)
     if cls != "uncured scrap":
         form = None  # forms describe uncured scrap only
@@ -214,7 +215,8 @@ def aggregate(paths, rules, exclude=None):
                 if cap and val and val / kg > cap and h4 not in ("4005", "4006"):
                     skipped["implausible value"] += 1
                     continue
-                country = str(_cell(r, cols, "country")).strip().title() or "Unknown"
+                country = (str(_cell(r, cols, "country")).strip().title()
+                           or rules.get("default_country_by_source", {}).get(src) or "Unknown")
                 # The same shipment can sit on several tabs (e.g. one per company tracked).
                 key = (str(_cell(r, cols, "shipper")).lower()[:24], str(r[cols["date"]])[:10], round(kg), val, country)
                 if key in seen:
@@ -227,6 +229,13 @@ def aggregate(paths, rules, exclude=None):
                 # in 4005/4006 such lines are counted as new compound, never as scrap.
                 if cap and val and val / kg > cap:
                     cls, form = "likely new compound (by price)", None
+                cb = rules.get("unclassified_by_price")
+                if cls == "unclassified" and cb and val:
+                    u = val / kg
+                    if u < cb["cured_below_usd_per_kg"]:
+                        cls = "likely cured (by price)"
+                    elif u >= cb["uncured_from_usd_per_kg"]:
+                        cls = "likely uncured scrap (by price)"
                 ub = rules.get("ungraded_by_price")
                 if cls == "compound, grade not stated" and ub and val:
                     cls = ("likely scrap compound (by price)" if val / kg < ub["cutoff_usd_per_kg"]

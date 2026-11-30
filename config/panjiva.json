@@ -1,6 +1,6 @@
 {
   "_about": "Rules for sorting Panjiva shipment descriptions. Checked in order: the first class whose keywords match wins, so scrap terms come before cured ones ('unvulcanized' contains 'vulcanized'). Edit and re-run; the published aggregates record which rules version produced them.",
-  "rules_version": "2026-11-26b",
+  "rules_version": "2026-11-30",
   "classes": [
     {
       "class": "uncured scrap",
@@ -42,7 +42,30 @@
         "reject",
         "seconds",
         "skim stock",
-        "rubber skim"
+        "rubber skim",
+        "sin vulcanizar",
+        "no vulcanizad",
+        "sin curar",
+        "caucho crudo",
+        "hule crudo",
+        "caucho mezclado",
+        "hule mezclado",
+        "cuerda ahulada",
+        "llanta verde",
+        "llantas verdes",
+        "neumatico verde",
+        "neumáticos verdes",
+        "compuesto de caucho",
+        "compuesto de hule",
+        "polibutadieno",
+        "polybutadiene",
+        "barredura de solucion polimerizada",
+        "solucion polimerizada",
+        "off-spec polymer",
+        "caucho sintetico",
+        "hule sintetico",
+        "sbr scrap",
+        "scrap sbr"
       ]
     },
     {
@@ -84,7 +107,25 @@
         "micronized",
         "micronised",
         "tdf",
-        "rubber mulch"
+        "rubber mulch",
+        "triturad",
+        "neumatico",
+        "neumático",
+        "llanta",
+        "recorte de neumatico",
+        "polvo de caucho",
+        "polvo de hule",
+        "pelusa",
+        "granulo",
+        "gránulo",
+        "caucho vulcanizado",
+        "hule vulcanizado",
+        "vulcanizado",
+        "caucho celular",
+        "neopreno",
+        "empaque",
+        "recauch",
+        "chip de llanta"
       ]
     },
     {
@@ -124,10 +165,27 @@
   ],
   "forms": [
     {
+      "form": "Off-spec polymer (SBR/BR)",
+      "keywords": [
+        "polibutadieno",
+        "polybutadiene",
+        "solucion polimerizada",
+        "barredura",
+        "caucho sintetico",
+        "hule sintetico",
+        "sbr scrap",
+        "scrap sbr",
+        "off-spec polymer"
+      ]
+    },
+    {
       "form": "Green tires",
       "keywords": [
         "green tire",
-        "green tyre"
+        "green tyre",
+        "llanta verde",
+        "llantas verdes",
+        "neumatico verde"
       ]
     },
     {
@@ -152,7 +210,9 @@
         "fabric skim",
         "textile friction",
         "ply friction",
-        "friction"
+        "friction",
+        "cuerda ahulada",
+        "tela ahulada"
       ]
     },
     {
@@ -190,7 +250,11 @@
         "mixed grade",
         "compound scrap",
         "scrap compound",
-        "rubber compound"
+        "rubber compound",
+        "caucho mezclado",
+        "hule mezclado",
+        "compuesto de caucho",
+        "compuesto de hule"
       ]
     }
   ],
@@ -229,6 +293,7 @@
     "value_usd": [
       "value of goods (usd)",
       "value (usd)",
+      "value of goods, cif (usd)",
       "shipment value (usd)",
       "value usd",
       "value"
@@ -259,9 +324,11 @@
     ]
   },
   "hs_overrides": {
-    "_about": "Headings that are unvulcanized by definition (Chapter 40: 4005, 4006). A shipment there whose description names no scrap grade could be new compound, so it is kept apart rather than counted as scrap.",
+    "_about": "Headings that are unvulcanized by definition (Chapter 40: 4005, 4006). A shipment there whose description names no scrap grade could be new compound, so it is kept apart rather than counted as scrap. Mexico splits 4004: 4004.00.01 (shredded tires, vulcanized trimmings) and 4004.00.02 (whole scrap tires) are cured by definition; 4004.00.99 'other' is left to the description.",
     "4005": "compound, grade not stated",
-    "4006": "compound, grade not stated"
+    "4006": "compound, grade not stated",
+    "40040001": "cured",
+    "40040002": "cured"
   },
   "sources": [
     "US Exports",
@@ -276,5 +343,13 @@
   "ungraded_by_price": {
     "_about": "Ungraded compound (4005/4006 lines naming no scrap grade) splits into two price groups: scrap-grade around $0.50-1.00/kg and new compound around $1.25-2.50/kg, with a gap near $1.10/kg in 2023 shipments. Lines with a value below the cutoff are counted as 'likely scrap compound (by price)'; above it as 'likely new compound (by price)'.",
     "cutoff_usd_per_kg": 1.1
+  },
+  "default_country_by_source": {
+    "mexico imports": "Mexico"
+  },
+  "unclassified_by_price": {
+    "_about": "Scrap lines whose description names no form (e.g. 'desperdicio de caucho') are placed by price, as in the Census estimate: under $0.20/kg likely cured, at or above $0.40/kg likely uncured, between left unclassified.",
+    "cured_below_usd_per_kg": 0.2,
+    "uncured_from_usd_per_kg": 0.4
   }
 }
