@@ -378,8 +378,12 @@
     ]
   },
   "max_kg_per_shipment": {
-    "_about": "Weights no single shipment can have (keying errors): a truck carries about 20,000 kg.",
-    "truck": 60000,
-    "any": 2000000
+    "_about": "Mexican customs allows one consolidated declaration for many truckloads (a few million kg is normal), so only absurd totals are set aside.",
+    "any": 20000000
+  },
+  "min_usd_per_kg": {
+    "_about": "Compound never sells below 10 cents/kg; lower declared values on 4005/4006 lines are keying errors. Scrap (4004) can be nearly free, so it has no floor.",
+    "4005": 0.1,
+    "4006": 0.1
   }
 }

@@ -216,6 +216,10 @@ def aggregate(paths, rules, exclude=None):
                     skipped["implausible weight"] += 1
                     continue
                 val = num(r[cols["value_usd"]]) if "value_usd" in cols else None
+                floor = rules.get("min_usd_per_kg", {}).get(re.sub(r"\D", "", str(_cell(r, cols, "hs")))[:4])
+                if floor and val is not None and val / kg < floor:
+                    skipped["implausible value"] += 1
+                    continue
                 # Rubber scrap and compound don't sell above a few dollars a kilo; above the ceiling the
                 # line is almost always mixed cargo or a keying error, so it is left out entirely.
                 cap = rules.get("max_usd_per_kg")
