@@ -326,6 +326,11 @@
     ],
     "consignee": [
       "consignee"
+    ],
+    "transport": [
+      "transport method",
+      "mode of transport",
+      "transport"
     ]
   },
   "hs_overrides": {
@@ -371,5 +376,10 @@
       "waste",
       "trim"
     ]
+  },
+  "max_kg_per_shipment": {
+    "_about": "Weights no single shipment can have (keying errors): a truck carries about 20,000 kg.",
+    "truck": 60000,
+    "any": 2000000
   }
 }

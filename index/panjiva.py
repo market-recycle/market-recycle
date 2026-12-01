@@ -210,6 +210,11 @@ def aggregate(paths, rules, exclude=None):
                 if not m or not kg or kg <= 0:
                     skipped["no date or weight"] += 1
                     continue
+                mk = rules.get("max_kg_per_shipment", {})
+                mode = str(_cell(r, cols, "transport")).strip().lower()
+                if (mk.get("any") and kg > mk["any"]) or (mk.get("truck") and mode == "truck" and kg > mk["truck"]):
+                    skipped["implausible weight"] += 1
+                    continue
                 val = num(r[cols["value_usd"]]) if "value_usd" in cols else None
                 # Rubber scrap and compound don't sell above a few dollars a kilo; above the ceiling the
                 # line is almost always mixed cargo or a keying error, so it is left out entirely.
