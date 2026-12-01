@@ -138,6 +138,9 @@ def classify(desc, rules, hs=""):
             break
     # A shipment declared under several headings (printing parts, auto parts...) isn't
     # rubber compound just because 4005 or 4006 is one of them.
+    ww = rules.get("waste_words", {}).get("words", [])
+    if cls == "compound, grade not stated" and any(_has(d, w) for w in ww):
+        cls = "uncured scrap"
     if cls == "unclassified" and not re.search(r"[;,/]", str(hs)):
         digits = re.sub(r"\D", "", str(hs))
         ov = rules.get("hs_overrides", {})

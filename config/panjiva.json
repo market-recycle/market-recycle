@@ -1,6 +1,6 @@
 {
   "_about": "Rules for sorting Panjiva shipment descriptions. Checked in order: the first class whose keywords match wins, so scrap terms come before cured ones ('unvulcanized' contains 'vulcanized'). Edit and re-run; the published aggregates record which rules version produced them.",
-  "rules_version": "2026-11-30",
+  "rules_version": "2026-11-30b",
   "classes": [
     {
       "class": "uncured scrap",
@@ -43,27 +43,16 @@
         "seconds",
         "skim stock",
         "rubber skim",
-        "sin vulcanizar",
-        "no vulcanizad",
-        "sin curar",
-        "caucho crudo",
-        "hule crudo",
-        "caucho mezclado",
-        "hule mezclado",
         "cuerda ahulada",
         "llanta verde",
         "llantas verdes",
         "neumatico verde",
         "neumáticos verdes",
-        "compuesto de caucho",
-        "compuesto de hule",
         "polibutadieno",
         "polybutadiene",
         "barredura de solucion polimerizada",
         "solucion polimerizada",
         "off-spec polymer",
-        "caucho sintetico",
-        "hule sintetico",
         "sbr scrap",
         "scrap sbr"
       ]
@@ -142,7 +131,24 @@
         "elastomer",
         "compound",
         "masterbatch",
-        "master batch"
+        "master batch",
+        "sin vulcanizar",
+        "no vulcanizad",
+        "sin curar",
+        "caucho crudo",
+        "hule crudo",
+        "caucho mezclado",
+        "hule mezclado",
+        "compuesto de caucho",
+        "compuesto de hule",
+        "caucho sintetico",
+        "hule sintetico",
+        "placas de caucho",
+        "hule master",
+        "elastomero",
+        "negro de humo",
+        "silice",
+        "silica"
       ]
     },
     {
@@ -251,10 +257,9 @@
         "compound scrap",
         "scrap compound",
         "rubber compound",
-        "caucho mezclado",
-        "hule mezclado",
-        "compuesto de caucho",
-        "compuesto de hule"
+        "desperdicio de caucho mezclado",
+        "desperdicio de hule mezclado",
+        "caucho mezclado de desperdicio"
       ]
     }
   ],
@@ -351,5 +356,20 @@
     "_about": "Scrap lines whose description names no form (e.g. 'desperdicio de caucho') are placed by price, as in the Census estimate: under $0.20/kg likely cured, at or above $0.40/kg likely uncured, between left unclassified.",
     "cured_below_usd_per_kg": 0.2,
     "uncured_from_usd_per_kg": 0.4
+  },
+  "waste_words": {
+    "_about": "A description that names compound and also says waste is uncured scrap, not compound of unknown grade.",
+    "words": [
+      "desperdicio",
+      "desecho",
+      "recorte",
+      "merma",
+      "sobrante",
+      "residuo",
+      "retazo",
+      "scrap",
+      "waste",
+      "trim"
+    ]
   }
 }
