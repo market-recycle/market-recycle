@@ -3,10 +3,11 @@
  "status": "prelaunch",
  "version": "1.0-draft",
  "weights": {
-  "energy": 0.1,
+  "energy": 0.05,
+  "freight": 0.1,
   "fx": 0.15,
   "scrap_export": 0.4,
-  "virgin": 0.35
+  "virgin": 0.3
  },
  "weights_published": false
 }

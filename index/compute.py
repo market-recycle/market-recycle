@@ -9,6 +9,7 @@ in the base month. Components:
     fx            buyer currencies vs USD, base-rate / current-rate, weighted by each country's share
                   of U.S. 4004 export value in the 12 months ending in the base month
     energy        mean of Brent and WTI monthly averages (World Bank)
+    freight       U.S. on-highway No. 2 diesel, monthly average retail price (EIA)
 
 Run: python -m index.compute        writes research/components.csv and research/candidate.csv
      python -m index.compute --draft writes drafts/<latest month>.json for approval
@@ -23,7 +24,7 @@ from marketdata import census, fx, months, store
 
 from .inputs import ROOT, load_config, path
 
-COMPONENTS = ("scrap_export", "virgin", "fx", "energy")
+COMPONENTS = ("scrap_export", "virgin", "fx", "energy", "freight")
 
 
 def load_inputs(cfg):
@@ -33,6 +34,7 @@ def load_inputs(cfg):
         "sbr": (store.load(path(f"census_{census.file_key(codes['sbr_import'])}_imports.json")) or {}).get("months", {}),
         "br": (store.load(path(f"census_{census.file_key(codes['br_import'])}_imports.json")) or {}).get("months", {}),
         "wb": store.load(path("worldbank_monthly.json")) or {},
+        "diesel": (store.load(path("diesel_monthly.json")) or {}).get("us", {}),
         "fx": {c: fx.monthly_average(store.load(path(f"fx_{c}_daily.json")) or {}) for c in cfg["fx_currencies"]},
     }
 
@@ -90,6 +92,7 @@ def components_for(month, cfg, inp, shares):
 
     e = [_rel(inp["wb"].get(k, {}).get("months", {}), month, base) for k in ("brent", "wti")]
     out["energy"] = statistics.fmean(e) if None not in e else None
+    out["freight"] = _rel(inp.get("diesel", {}), month, base)
     return out
 
 

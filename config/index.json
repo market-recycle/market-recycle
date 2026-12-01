@@ -8,11 +8,12 @@
   "base_value": 100,
   "weights": {
     "scrap_export": 0.4,
-    "virgin": 0.35,
+    "virgin": 0.3,
     "fx": 0.15,
-    "energy": 0.1
+    "energy": 0.05,
+    "freight": 0.1
   },
-  "weights_note": "Placeholder weights. Final weights are chosen from the private backtest before methodology v1.0 takes effect.",
+  "weights_note": "Placeholder weights. Final weights, including the size and direction of the freight (diesel) effect, are chosen from the private backtest before methodology v1.0 takes effect.",
   "census_window_months": 3,
   "fx_currencies": {
     "INR": {
@@ -35,7 +36,7 @@
   "codes": {
     "scrap_export": "4004000000",
     "sbr_import": "400219*",
-    "br_import": "4002200000"
+    "br_import": "400220*"
   },
   "publication_day": 10,
   "history_months": 48,

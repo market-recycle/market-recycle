@@ -9,7 +9,7 @@ import os
 import sys
 import time
 
-from marketdata import census, fx, months, store, worldbank
+from marketdata import census, eia, fx, months, store, worldbank
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INPUTS = os.path.join(ROOT, "data", "inputs")
@@ -51,6 +51,20 @@ def run():
         errors.append(f"World Bank Pink Sheet: {err} (update worldbank_monthly_url in config/index.json if the link moved)")
 
     start = (_dt.date.fromisoformat(months.add(months.current(), -n) + "-01")).isoformat()
+
+    log("EIA diesel...")
+    eia_key = os.environ.get("EIA_API_KEY")
+    if eia_key:
+        try:
+            got = eia.fetch_diesel(eia_key, start, "monthly")
+            if not got.get("us"):
+                raise RuntimeError("no U.S. diesel prices returned")
+            store.save(path("diesel_monthly.json"), got)
+        except Exception as err:
+            errors.append(f"EIA diesel: {err}")
+    else:
+        errors.append("EIA diesel: EIA_API_KEY is not set")
+
     fred_key = os.environ.get("FRED_API_KEY")
     # The lira backfill is slow (one request per day), so it goes last and can't starve the others.
     for cur in sorted(cfg["fx_currencies"], key=lambda c: c == "TRY"):

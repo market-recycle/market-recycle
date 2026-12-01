@@ -16,7 +16,7 @@ def flat_inputs(cfg, scale_after=None):
     trade = {m: {"value": 200.0 * f(m), "qty": 100.0} for m in ms}
     wb = {k: {"months": {m: 2.0 * f(m) for m in ms}} for k in ("tsr20", "rss3", "brent", "wti")}
     fxm = {c: {m: 10.0 / f(m) for m in ms} for c in cfg["fx_currencies"]}  # currency strengthens by 10%
-    return {"scrap": scrap, "sbr": trade, "br": trade, "wb": wb, "fx": fxm}
+    return {"scrap": scrap, "sbr": trade, "br": trade, "wb": wb, "fx": fxm, "diesel": {m: 3.5 * f(m) for m in ms}}
 
 
 class Compute(unittest.TestCase):

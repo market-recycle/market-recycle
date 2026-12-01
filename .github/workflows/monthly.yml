@@ -39,6 +39,7 @@ jobs:
         env:
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: python -m index.inputs || echo "failed=true" >> "$GITHUB_OUTPUT"
 
       - name: Compute

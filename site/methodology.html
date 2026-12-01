@@ -36,9 +36,9 @@
   <p>The index is designed so that buyers and sellers can refer to it in supply agreements. For that reason it uses only data that is free to the public, and every published value can be recomputed by anyone from the same sources.</p>
 
   <h2 id="calculation">2. Calculation</h2>
-  <p>Each month <em>t</em>, the index is a weighted sum of four components. Each component compares an input's level in month <em>t</em> with its level in the base month.</p>
-  <div class="formula">I<sub>t</sub> = 100 × ( w<sub>1</sub>·S<sub>t</sub> + w<sub>2</sub>·V<sub>t</sub> + w<sub>3</sub>·F<sub>t</sub> + w<sub>4</sub>·E<sub>t</sub> )</div>
-  <p>The weights w<sub>1</sub> to w<sub>4</sub> are fixed for the life of a methodology version and add to 1. The base month is January 2024, where the index equals 100.</p>
+  <p>Each month <em>t</em>, the index is a weighted sum of five components. Each component compares an input's level in month <em>t</em> with its level in the base month.</p>
+  <div class="formula">I<sub>t</sub> = 100 × ( w<sub>1</sub>·S<sub>t</sub> + w<sub>2</sub>·V<sub>t</sub> + w<sub>3</sub>·F<sub>t</sub> + w<sub>4</sub>·E<sub>t</sub> + w<sub>5</sub>·D<sub>t</sub> )</div>
+  <p>The weights w<sub>1</sub> to w<sub>5</sub> are fixed for the life of a methodology version and add to 1. The base month is January 2024, where the index equals 100.</p>
 
   <h3>S: scrap export value</h3>
   <p>Total value divided by total quantity (U.S. dollars per kilogram) of U.S. exports under Schedule B 4004.00.0000, rubber waste, parings and scrap, summed across all destination countries over the three months ending in month <em>t</em>. S<sub>t</sub> is that figure divided by the same figure for the base month.</p>
@@ -49,7 +49,7 @@
     <li>Natural rubber TSR20, World Bank monthly price (U.S. dollars per kilogram).</li>
     <li>Natural rubber RSS3, World Bank monthly price.</li>
     <li>U.S. import value per kilogram of SBR in bales, HTS 4002.19 (all 10-digit statistical lines combined), three-month total.</li>
-    <li>U.S. import value per kilogram of polybutadiene, HTS 4002.20.0000, three-month total.</li>
+    <li>U.S. import value per kilogram of polybutadiene, HTS 4002.20 (all 10-digit statistical lines combined), three-month total.</li>
   </ul>
 
   <h3>F: buyer currencies</h3>
@@ -57,6 +57,9 @@
 
   <h3>E: energy</h3>
   <p>The simple average of the Brent and WTI crude oil ratios, each the World Bank monthly price in month <em>t</em> over the base month.</p>
+
+  <h3>D: freight (diesel)</h3>
+  <p>The U.S. Energy Information Administration's monthly average retail price of on-highway No. 2 diesel, U.S. average (U.S. dollars per gallon), in month <em>t</em> over the base month. Diesel sets most of the cost of moving scrap from plants to processors and ports. Its weight, and whether higher freight cost raises or lowers the index, are set by the weighting test in section 3.</p>
 
   <h2 id="weights">3. Weights</h2>
   <p>Weights will be stated here when version 1.0 takes effect. They are chosen by testing how closely candidate weightings track observed transaction prices over at least 24 months, preferring the simplest weighting that tracks well. The test data used to choose weights is not published; the weights themselves always are, and they cannot change without a new methodology version.</p>
@@ -70,6 +73,7 @@
       <tr><td>U.S. exports and imports by commodity and country</td><td><a href="https://www.census.gov/foreign-trade/data/index.html">U.S. Census Bureau, international trade API</a></td><td>About five weeks after month end</td></tr>
       <tr><td>TSR20, RSS3, Brent, WTI monthly prices</td><td><a href="https://www.worldbank.org/en/research/commodity-markets">World Bank Commodity Price Data</a></td><td>Early each month</td></tr>
       <tr><td>Rupee, real and baht exchange rates</td><td>Federal Reserve H.10 release, through <a href="https://fred.stlouisfed.org/">FRED</a></td><td>Weekly, daily rates</td></tr>
+      <tr><td>On-highway diesel, U.S. average retail</td><td><a href="https://www.eia.gov/petroleum/gasdiesel/">U.S. Energy Information Administration</a></td><td>Weekly; monthly averages early each month</td></tr>
       <tr><td>Lira exchange rate</td><td><a href="https://www.tcmb.gov.tr/">Central Bank of the Republic of Türkiye</a> indicative rates (U.S. dollar, forex selling)</td><td>Each business day</td></tr>
     </tbody>
   </table>
