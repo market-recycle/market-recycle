@@ -70,3 +70,19 @@ class Publish(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StreamIndexTest(unittest.TestCase):
+    def test_quarter_label_and_formula(self):
+        from index import streams
+        self.assertEqual(streams.quarter("2026-08"), "2026-Q3")
+        self.assertEqual(streams.quarter("2024-01"), "2024-Q1")
+        rec = streams.compute()
+        ix = rec["indexes"][0]
+        base = dict(ix["monthly"]).get(rec["base_month"])
+        self.assertAlmostEqual(base, 100.0, places=1)
+        for q, v in ix["quarterly"]:
+            y, n = q.split("-Q")
+            ms = [f"{y}-{(int(n) - 1) * 3 + k:02d}" for k in (1, 2, 3)]
+            vals = [dict(ix["monthly"])[m] for m in ms]
+            self.assertAlmostEqual(v, sum(vals) / 3, places=1)

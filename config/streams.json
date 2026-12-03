@@ -1,0 +1,32 @@
+{
+  "status": "provisional",
+  "methodology_version": "1.1-draft",
+  "base_month": "2024-01",
+  "base_value": 100,
+  "census_window_months": 3,
+  "first_month": "2023-01",
+  "indexes": [
+    {
+      "id": "gtff",
+      "name": "Green Tire and Fabric Friction Index",
+      "short_name": "GTFF",
+      "streams": ["Green tires", "Fabric friction"],
+      "inputs": {"sbr_import": 1.0},
+      "input_notes": {"sbr_import": "U.S. import value per kilogram of SBR in bales, HTS 4002.19 (all 10-digit lines), three-month total, U.S. Census Bureau"}
+    }
+  ],
+  "in_development": [
+    {"stream": "Steel friction", "note": "Needs an observed price for the stream; public cost inputs did not track it."},
+    {"stream": "Mixed and C/D compound", "note": "Needs an observed price for the stream; public cost inputs did not track it."},
+    {"stream": "Grade A compound (export)", "note": "Needs an observed price for the stream; public cost inputs did not track it."},
+    {"stream": "Butyl", "note": "Needs an observed price for the stream; public cost inputs did not track it."},
+    {"stream": "Carcass", "note": "Needs an observed price for the stream; public cost inputs did not track it."}
+  ],
+  "contract_terms": {
+    "reset": "quarterly",
+    "settlement_average_months": 3,
+    "cap_cents_per_lb": 2,
+    "cap_cents_per_lb_grade_a": 3,
+    "carry_forward": true
+  }
+}

@@ -1,0 +1,305 @@
+{
+ "base_month": "2024-01",
+ "base_value": 100,
+ "contract_terms": {
+  "cap_cents_per_lb": 2,
+  "cap_cents_per_lb_grade_a": 3,
+  "carry_forward": true,
+  "reset": "quarterly",
+  "settlement_average_months": 3
+ },
+ "in_development": [
+  {
+   "note": "Needs an observed price for the stream; public cost inputs did not track it.",
+   "stream": "Steel friction"
+  },
+  {
+   "note": "Needs an observed price for the stream; public cost inputs did not track it.",
+   "stream": "Mixed and C/D compound"
+  },
+  {
+   "note": "Needs an observed price for the stream; public cost inputs did not track it.",
+   "stream": "Grade A compound (export)"
+  },
+  {
+   "note": "Needs an observed price for the stream; public cost inputs did not track it.",
+   "stream": "Butyl"
+  },
+  {
+   "note": "Needs an observed price for the stream; public cost inputs did not track it.",
+   "stream": "Carcass"
+  }
+ ],
+ "indexes": [
+  {
+   "id": "gtff",
+   "input_notes": {
+    "sbr_import": "U.S. import value per kilogram of SBR in bales, HTS 4002.19 (all 10-digit lines), three-month total, U.S. Census Bureau"
+   },
+   "inputs": {
+    "sbr_import": 1.0
+   },
+   "latest": {
+    "change_pct": -2.14,
+    "month": "2026-09",
+    "value": 116.35
+   },
+   "latest_quarter": [
+    "2026-Q3",
+    117.69
+   ],
+   "monthly": [
+    [
+     "2023-01",
+     112.79
+    ],
+    [
+     "2023-02",
+     108.75
+    ],
+    [
+     "2023-03",
+     106.91
+    ],
+    [
+     "2023-04",
+     107.14
+    ],
+    [
+     "2023-05",
+     108.1
+    ],
+    [
+     "2023-06",
+     108.61
+    ],
+    [
+     "2023-07",
+     106.9
+    ],
+    [
+     "2023-08",
+     101.87
+    ],
+    [
+     "2023-09",
+     98.15
+    ],
+    [
+     "2023-10",
+     95.52
+    ],
+    [
+     "2023-11",
+     95.63
+    ],
+    [
+     "2023-12",
+     97.61
+    ],
+    [
+     "2024-01",
+     100.0
+    ],
+    [
+     "2024-02",
+     100.22
+    ],
+    [
+     "2024-03",
+     99.9
+    ],
+    [
+     "2024-04",
+     99.83
+    ],
+    [
+     "2024-05",
+     100.77
+    ],
+    [
+     "2024-06",
+     101.05
+    ],
+    [
+     "2024-07",
+     102.1
+    ],
+    [
+     "2024-08",
+     105.35
+    ],
+    [
+     "2024-09",
+     107.96
+    ],
+    [
+     "2024-10",
+     110.84
+    ],
+    [
+     "2024-11",
+     110.5
+    ],
+    [
+     "2024-12",
+     109.78
+    ],
+    [
+     "2025-01",
+     108.45
+    ],
+    [
+     "2025-02",
+     107.4
+    ],
+    [
+     "2025-03",
+     106.32
+    ],
+    [
+     "2025-04",
+     105.03
+    ],
+    [
+     "2025-05",
+     104.51
+    ],
+    [
+     "2025-06",
+     104.06
+    ],
+    [
+     "2025-07",
+     104.59
+    ],
+    [
+     "2025-08",
+     103.93
+    ],
+    [
+     "2025-09",
+     105.92
+    ],
+    [
+     "2025-10",
+     104.93
+    ],
+    [
+     "2025-11",
+     104.66
+    ],
+    [
+     "2025-12",
+     100.72
+    ],
+    [
+     "2026-01",
+     98.47
+    ],
+    [
+     "2026-02",
+     96.18
+    ],
+    [
+     "2026-03",
+     96.05
+    ],
+    [
+     "2026-04",
+     98.18
+    ],
+    [
+     "2026-05",
+     103.6
+    ],
+    [
+     "2026-06",
+     111.84
+    ],
+    [
+     "2026-07",
+     117.83
+    ],
+    [
+     "2026-08",
+     118.9
+    ],
+    [
+     "2026-09",
+     116.35
+    ]
+   ],
+   "name": "Green Tire and Fabric Friction Index",
+   "quarterly": [
+    [
+     "2023-Q1",
+     109.48
+    ],
+    [
+     "2023-Q2",
+     107.95
+    ],
+    [
+     "2023-Q3",
+     102.31
+    ],
+    [
+     "2023-Q4",
+     96.25
+    ],
+    [
+     "2024-Q1",
+     100.04
+    ],
+    [
+     "2024-Q2",
+     100.55
+    ],
+    [
+     "2024-Q3",
+     105.14
+    ],
+    [
+     "2024-Q4",
+     110.37
+    ],
+    [
+     "2025-Q1",
+     107.39
+    ],
+    [
+     "2025-Q2",
+     104.53
+    ],
+    [
+     "2025-Q3",
+     104.81
+    ],
+    [
+     "2025-Q4",
+     103.44
+    ],
+    [
+     "2026-Q1",
+     96.9
+    ],
+    [
+     "2026-Q2",
+     104.54
+    ],
+    [
+     "2026-Q3",
+     117.69
+    ]
+   ],
+   "short_name": "GTFF",
+   "streams": [
+    "Green tires",
+    "Fabric friction"
+   ]
+  }
+ ],
+ "methodology_version": "1.1-draft",
+ "status": "provisional"
+}

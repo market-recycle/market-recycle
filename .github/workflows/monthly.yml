@@ -46,6 +46,7 @@ jobs:
         run: |
           python -m index.compute --draft | tee compute.log
           python -m index.publish --meta
+          python -m index.streams
 
       - name: Save inputs and research
         if: always()
