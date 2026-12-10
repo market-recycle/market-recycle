@@ -1,0 +1,28 @@
+{
+ "base_month": "2024-01",
+ "components": {
+  "energy": 1.44033,
+  "freight": 1.622211,
+  "fx": 0.909126,
+  "scrap_export": 0.897271,
+  "virgin": 1.439721
+ },
+ "computed_at": "2026-12-10T16:00:24Z",
+ "fx_shares": {
+  "BRL": 0.15733,
+  "INR": 0.674566,
+  "THB": 0.157533,
+  "TRY": 0.010571
+ },
+ "inputs_fetched": "2026-12-10T16:00:24Z",
+ "methodology_version": "1.0-draft",
+ "month": "2026-10",
+ "value": 116.14,
+ "weights": {
+  "energy": 0.05,
+  "freight": 0.1,
+  "fx": 0.15,
+  "scrap_export": 0.4,
+  "virgin": 0.3
+ }
+}

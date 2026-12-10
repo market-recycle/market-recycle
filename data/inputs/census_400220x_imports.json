@@ -3027,6 +3027,72 @@
    },
    "qty": 1212444.0,
    "value": 4166894.0
+  },
+  "2026-10": {
+   "countries": {
+    "1220": {
+     "name": "Canada",
+     "qty": 124.0,
+     "value": 800.0
+    },
+    "4120": {
+     "name": "United Kingdom",
+     "qty": 29370.0,
+     "value": 125048.0
+    },
+    "4210": {
+     "name": "Netherlands",
+     "qty": 1460.0,
+     "value": 34230.0
+    },
+    "4280": {
+     "name": "Germany",
+     "qty": 401241.0,
+     "value": 1141188.0
+    },
+    "4759": {
+     "name": "Italy",
+     "qty": 1251.0,
+     "value": 9239.0
+    },
+    "5170": {
+     "name": "Saudi Arabia",
+     "qty": 806400.0,
+     "value": 1253120.0
+    },
+    "5490": {
+     "name": "Thailand",
+     "qty": 35280.0,
+     "value": 128278.0
+    },
+    "5590": {
+     "name": "Singapore",
+     "qty": 16800.0,
+     "value": 82577.0
+    },
+    "5700": {
+     "name": "China",
+     "qty": 3392.0,
+     "value": 17877.0
+    },
+    "5800": {
+     "name": "Korea, South",
+     "qty": 196633.0,
+     "value": 753374.0
+    },
+    "5830": {
+     "name": "Taiwan",
+     "qty": 37100.0,
+     "value": 733842.0
+    },
+    "5880": {
+     "name": "Japan",
+     "qty": 189174.0,
+     "value": 1034783.0
+    }
+   },
+   "qty": 1718502.0,
+   "value": 5314785.0
   }
  },
  "unit": "KG"

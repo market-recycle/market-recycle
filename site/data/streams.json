@@ -40,9 +40,9 @@
     "sbr_import": 1.0
    },
    "latest": {
-    "change_pct": -2.14,
-    "month": "2026-09",
-    "value": 116.35
+    "change_pct": -1.55,
+    "month": "2026-10",
+    "value": 114.55
    },
    "latest_quarter": [
     "2026-Q3",
@@ -228,6 +228,10 @@
     [
      "2026-09",
      116.35
+    ],
+    [
+     "2026-10",
+     114.55
     ]
    ],
    "name": "Green Tire and Fabric Friction Index",
